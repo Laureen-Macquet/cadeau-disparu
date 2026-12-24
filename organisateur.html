@@ -54,6 +54,24 @@
     .podium li::before { content: counter(rank) "."; font-family: var(--display); font-size: 1.3rem; }
     .podium .p-name { font-size: 1.5rem; }
     .podium .why { font-size: .9rem; color: var(--ink-soft); grid-column: 2 / -1; margin-top: -6px; }
+    .key-box { border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -6px; margin: 0 0 28px; background: var(--paper); }
+    .key-box > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 16px 20px; }
+    .key-box > summary::-webkit-details-marker { display: none; }
+    .key-box > summary .script { font-size: 1.7rem; }
+    .key-box > summary small { color: var(--ink-soft); font-size: .9rem; }
+    .key-box[open] > summary { border-bottom: 1px solid var(--line); }
+    .key-body { padding: 18px 20px 22px; }
+    .key-main { margin: 0 0 22px; display: grid; gap: 12px; }
+    .key-main div { display: grid; grid-template-columns: 11em 1fr; gap: 12px; align-items: baseline; }
+    .key-main dt { font-family: var(--display); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+    .key-main dd { margin: 0; line-height: 1.45; }
+    .key-culprit dd { font-family: var(--display); font-size: clamp(1.8rem, 7vw, 2.6rem); line-height: 1.1; color: var(--red); }
+    .key-body h3 { font-family: var(--display); font-weight: 400; font-size: 1.15rem; margin: 0 0 10px; }
+    .key-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .key-steps li { border-left: 3px solid var(--ok); background: var(--ok-bg); padding: 10px 14px; }
+    .key-steps b { display: block; font-family: var(--display); font-weight: 500; font-size: .95rem; margin-bottom: 2px; }
+    .key-steps span { line-height: 1.45; }
+    .corr .expected { margin: 4px 0 0; font-size: .92rem; color: var(--ok); }
     .danger { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 18px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
     .danger p { margin: 0; font-size: .95rem; color: var(--ink-soft); }
     @media (max-width: 600px) {
@@ -64,6 +82,8 @@
       .player summary { grid-template-columns: 1fr auto; padding: 10px 12px; }
       .player summary .p-meta { grid-column: 1 / -1; order: 3; }
       .reveal-zone .btn { width: 100%; }
+      .key-box > summary, .key-body { padding-left: 14px; padding-right: 14px; }
+      .key-main div { grid-template-columns: 1fr; gap: 2px; }
     }
   </style>
 </head>
@@ -120,6 +140,23 @@
           <button class="btn" id="reveal-btn">Révéler le coupable à tous</button>
           <p id="reveal-help">Tous les téléphones afficheront la solution et leur score. Les réponses seront verrouillées.</p>
         </div>
+
+        <details class="key-box" id="key-box" open>
+          <summary>
+            <span class="script">Le corrigé</span>
+            <small>Toucher pour masquer / afficher</small>
+          </summary>
+          <div class="key-body">
+            <dl class="key-main">
+              <div class="key-culprit"><dt>Coupable</dt><dd id="key-culprit"></dd></div>
+              <div><dt>Indice décisif</dt><dd id="key-clue"></dd></div>
+              <div><dt>Mobile</dt><dd id="key-motive"></dd></div>
+              <div><dt>Cachette du cadeau</dt><dd id="key-hideout"></dd></div>
+            </dl>
+            <h3>Réponses épreuve par épreuve</h3>
+            <ol class="key-steps" id="key-steps"></ol>
+          </div>
+        </details>
 
         <div id="ranking-wrap" hidden>
           <h2>Classement</h2>

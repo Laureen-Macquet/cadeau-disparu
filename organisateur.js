@@ -39,6 +39,11 @@
   showScores.checked = store.get(PREFS_KEY) === "1";
   showScores.addEventListener("change", () => { store.set(PREFS_KEY, showScores.checked ? "1" : "0"); render(); });
 
+  const KEY_OPEN = "noel-orga-corrige";
+  const keyBox = $("#key-box");
+  keyBox.open = store.get(KEY_OPEN) !== "0";
+  keyBox.addEventListener("toggle", () => store.set(KEY_OPEN, keyBox.open ? "1" : "0"));
+
   const time = (ms) => ms ? new Date(ms).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
   const dur = (p) => {
     if (!p.startedAt || !p.submittedAt) return "";
@@ -80,6 +85,14 @@
     $("#reveal-motive").textContent = "Mobile : " + data.key.motive;
     $("#reveal-hideout").textContent = "Cachette : " + data.key.hideout;
 
+    // Corrigé complet (toujours visible pour l'organisateur)
+    $("#key-culprit").textContent = data.key.culprit.replace(/\.$/, "");
+    $("#key-clue").textContent = data.key.clue;
+    $("#key-motive").textContent = data.key.motive;
+    $("#key-hideout").textContent = data.key.hideout;
+    $("#key-steps").innerHTML = (data.solutions || []).map((s) =>
+      `<li><b>${esc(s.title)}</b><span>${esc(s.expl)}</span></li>`).join("");
+
     // Classement
     const ranking = sent.slice().sort((a, b) =>
       b.result.score - a.result.score ||
@@ -101,6 +114,7 @@
           <li class="corr ${it.status}">
             <div class="corr-head"><span class="corr-title">${esc(it.title)}</span><span class="badge">${BADGE[it.status]}</span></div>
             <p class="yours">${it.yours ? esc(it.yours) : "<em>aucune réponse</em>"}</p>
+            ${it.status !== "ok" && it.expl ? `<p class="expected">Attendu : ${esc(it.expl)}</p>` : ""}
           </li>`).join("")}
         </ol>
         ${p.answers.e3notes ? `<p class="p-meta" style="margin-top:10px">Notes : ${esc(p.answers.e3notes)}</p>` : ""}`

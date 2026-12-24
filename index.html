@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="#4d0e0b">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>L'affaire du cadeau disparu</title>
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar" hidden>
+    <span class="topbar-title">Opération Noël en péril</span>
+    <span class="timer" id="timer" title="Temps restant">75:00</span>
+  </header>
+
+  <main id="app">
+
+    <!-- COUVERTURE -->
+    <section class="screen cover" data-screen="cover">
+      <div class="red-card">
+        <div class="frame">
+          <p class="script">Dossier<br>confidentiel</p>
+          <h1>L'affaire<br>du cadeau<br>disparu</h1>
+          <p class="script">Enquête de noël</p>
+          <button class="btn btn-light" data-go="name">Ouvrir le dossier</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOM DU JOUEUR -->
+    <section class="screen" data-screen="name" hidden>
+      <article class="paper">
+        <p class="script kicker">Avant d'ouvrir le dossier</p>
+        <h2>Identifiez-vous</h2>
+        <p>Le Père Noël doit savoir qui mène l'enquête. Vos réponses seront envoyées sous ce nom.</p>
+        <form id="name-form" novalidate>
+          <label class="field">
+            <span>Votre nom d'enquêteur</span>
+            <input type="text" id="player-name" maxlength="60" required autocomplete="given-name" enterkeyhint="go" placeholder="Ex. : Camille">
+          </label>
+          <p class="form-error" id="name-error" role="alert" hidden></p>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" data-go="cover">Retour</button>
+            <button type="submit" class="btn" id="name-submit">Entrer dans l'enquête</button>
+          </div>
+        </form>
+      </article>
+    </section>
+
+    <!-- BRIEFING -->
+    <section class="screen" data-screen="briefing" hidden>
+      <article class="paper">
+        <p class="script kicker">24 décembre – 18h42</p>
+        <h2>Avis de recherche</h2>
+        <p class="script greeting">Cher enquêteur <span data-player-name></span>,</p>
+        <p>Nous avons un problème. Un énorme problème. Le cadeau le plus important de Noël, celui que le Père Noël devait remettre lors de la grande célébration, a disparu&nbsp;!</p>
+        <p>Le Père Noël est en état de choc. Il a mangé 14 biscuits en moins de trois minutes et refuse désormais de quitter son fauteuil. Le traîneau est prêt, les rennes sont attachés, les lutins sont en grève et la distribution risque d'être annulée.</p>
+        <p>Cinq suspects ont été identifiés. Vous avez une mission&nbsp;:</p>
+        <ul class="dash">
+          <li>Identifier le coupable.</li>
+          <li>Découvrir son mobile.</li>
+          <li>Retrouver la cachette du cadeau.</li>
+        </ul>
+        <p>Vous disposez de <strong>75 minutes</strong> pour résoudre cette affaire. En cas d'échec, Noël sera remplacé par une distribution de chaussettes grises et de boîtes de conserve.</p>
+        <p>Bonne chance.</p>
+        <p class="script signature">Le Père Noël</p>
+
+        <div class="actions">
+          <button class="btn" data-go="suspects">Voir les suspects</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- SUSPECTS -->
+    <section class="screen" data-screen="suspects" hidden>
+      <article class="paper">
+        <h2>Les 5 suspects</h2>
+        <div class="suspects" id="suspect-list"></div>
+        <div class="actions">
+          <button class="btn btn-ghost" data-go="briefing">Retour</button>
+          <button class="btn" data-go="e1" data-start-timer>Lancer le chrono et commencer</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ÉPREUVE 1 -->
+    <section class="screen" data-screen="e1" hidden>
+      <article class="paper">
+        <nav class="steps" aria-label="Progression"></nav>
+        <p class="script kicker">Épreuve n°1</p>
+        <h2>Le message codé du Père Noël</h2>
+        <p>Une lettre mystérieuse a été retrouvée sur le bureau du Père Noël. Le message semble incompréhensible.</p>
+        <p>Contenu de la lettre&nbsp;:</p>
+        <p class="cipher">OH YROHXU SRUWH XQH WUDFH GRUHH</p>
+        <details class="hint">
+          <summary>Besoin d'un coup de pouce&nbsp;?</summary>
+          <p>Chaque lettre a été décalée dans l'alphabet. Essayez de reculer de quelques crans : le H deviendrait…&nbsp;?</p>
+        </details>
+        <label class="field">
+          <span>Message décrypté</span>
+          <input type="text" name="e1" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="Écrivez le message en clair">
+        </label>
+        <div class="actions">
+          <button class="btn btn-ghost" data-go="suspects">Retour</button>
+          <button class="btn" data-go="e2">Épreuve suivante</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ÉPREUVE 2 -->
+    <section class="screen" data-screen="e2" hidden>
+      <article class="paper">
+        <nav class="steps" aria-label="Progression"></nav>
+        <p class="script kicker">Épreuve n°2</p>
+        <h2>Le lieu mystérieux</h2>
+        <p>Une nouvelle note a été retrouvée près du bureau du Père Noël. Le message semble simple, mais il cache un indice important pour la suite de votre enquête.</p>
+        <div class="boxed">
+          <p class="box-title">Devinette</p>
+          <p>Je suis un endroit rempli de cadeaux, de rubans et de papiers colorés. De petites personnes y travaillent toute l'année. On y entend souvent des machines, des rires et parfois quelques disputes. C'est ici que sont fabriqués tous les cadeaux de Noël.</p>
+          <p>Qui suis-je&nbsp;?</p>
+          <label class="field">
+            <span>Réponse</span>
+            <input type="text" name="e2" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="Le lieu…">
+          </label>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost" data-go="e1">Retour</button>
+          <button class="btn" data-go="e3">Épreuve suivante</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ÉPREUVE 3 -->
+    <section class="screen" data-screen="e3" hidden>
+      <article class="paper">
+        <nav class="steps" aria-label="Progression"></nav>
+        <p class="script kicker">Épreuve n°3</p>
+        <h2>L'interrogatoire des suspects</h2>
+        <p>Les cinq suspects ont été interrogés après la disparition du cadeau. Repérez les déclarations qui pourraient être mensongères ou incomplètes. Pour l'instant, ne désignez pas encore de coupable&nbsp;: notez les éléments à vérifier.</p>
+        <p class="instruction">Cochez les déclarations qui vous semblent suspectes.</p>
+        <div class="testimonies">
+          <label class="testimony"><input type="checkbox" name="e3" value="rudolph">
+            <span class="t-name">Suspect n°1 – Rudolph</span>
+            <span class="t-quote">« Je faisais mes répétitions de vol. J'ai aperçu Madame Noël près du bureau des cadeaux, mais je ne sais pas ce qu'elle y faisait. »</span></label>
+          <label class="testimony"><input type="checkbox" name="e3" value="madame-noel">
+            <span class="t-name">Suspect n°2 – Madame Noël</span>
+            <span class="t-quote">« J'étais en cuisine. J'ai préparé des biscuits pour tout le monde. Enfin… presque tout le monde. »</span></label>
+          <label class="testimony"><input type="checkbox" name="e3" value="yeti">
+            <span class="t-name">Suspect n°3 – Yéti</span>
+            <span class="t-quote">« Je n'ai rien vu. J'étais dans la réserve froide. Mais j'ai entendu quelqu'un fredonner dans l'atelier. »</span></label>
+          <label class="testimony"><input type="checkbox" name="e3" value="casse-noisette">
+            <span class="t-name">Suspect n°4 – Casse-noisette</span>
+            <span class="t-quote">« J'étais devant la porte du bureau. Personne n'est entré ni sorti. Je suis un professionnel de la sécurité. Enfin, c'est ce que je répète depuis trois ans. »</span></label>
+          <label class="testimony"><input type="checkbox" name="e3" value="gribouille">
+            <span class="t-name">Suspect n°5 – Gribouille</span>
+            <span class="t-quote">« J'étais à l'atelier, évidemment. Mais je n'ai pas quitté mon poste. J'avais beaucoup trop de travail. »</span></label>
+        </div>
+        <label class="field">
+          <span>Vos notes : éléments à vérifier</span>
+          <textarea name="e3notes" rows="3" placeholder="Ce qui cloche dans les témoignages…"></textarea>
+        </label>
+        <div class="actions">
+          <button class="btn btn-ghost" data-go="e2">Retour</button>
+          <button class="btn" data-go="e4">Épreuve suivante</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ÉPREUVE 4 -->
+    <section class="screen" data-screen="e4" hidden>
+      <article class="paper">
+        <nav class="steps" aria-label="Progression"></nav>
+        <p class="script kicker">Épreuve n°4</p>
+        <h2>Les indices matériels</h2>
+        <p>Les enquêteurs ont retrouvé trois éléments près du coffre où était conservé le cadeau.</p>
+        <div class="clue"><p class="clue-title">Indice A – La poussière</p><p>Une fine poudre dorée a été retrouvée sur la serrure du coffre.</p></div>
+        <div class="clue"><p class="clue-title">Indice B – Le ruban</p><p>Un morceau de ruban vert a été retrouvé près du coffre. Il est identique à celui utilisé dans l'atelier pour emballer les cadeaux.</p></div>
+        <div class="clue"><p class="clue-title">Indice C – Le registre</p><p>Le registre des clés indique qu'une seule personne a emprunté la clé de l'atelier le soir de la disparition&nbsp;: Gribouille. Pourtant, Gribouille affirme ne pas avoir quitté son poste de travail et ne pas avoir eu besoin de la clé ce soir-là.</p></div>
+
+        <p class="instruction">En recoupant ces indices avec les témoignages, déterminez&nbsp;:</p>
+        <label class="field">
+          <span>Quel suspect a probablement menti&nbsp;?</span>
+          <select name="e4liar" data-suspect-select><option value="">— Choisir un suspect —</option></select>
+        </label>
+        <fieldset class="field">
+          <legend>Quel élément matériel le relie au lieu de la disparition&nbsp;?</legend>
+          <div class="radios">
+            <label><input type="radio" name="e4clue" value="A"> Indice A – La poussière dorée</label>
+            <label><input type="radio" name="e4clue" value="B"> Indice B – Le ruban vert</label>
+            <label><input type="radio" name="e4clue" value="C"> Indice C – Le registre des clés</label>
+          </div>
+        </fieldset>
+        <label class="field">
+          <span>Quelle pourrait être sa motivation&nbsp;?</span>
+          <textarea name="e4motive" rows="2" placeholder="Pourquoi aurait-il fait ça ?"></textarea>
+        </label>
+        <div class="actions">
+          <button class="btn btn-ghost" data-go="e3">Retour</button>
+          <button class="btn" data-go="e5">Épreuve suivante</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ÉPREUVE 5 -->
+    <section class="screen" data-screen="e5" hidden>
+      <article class="paper">
+        <nav class="steps" aria-label="Progression"></nav>
+        <p class="script kicker">Épreuve n°5</p>
+        <h2>Le dernier message</h2>
+        <p>Un dernier message a été retrouvé dans une enveloppe cachetée. Pour découvrir où le cadeau a été caché, observez les premières lettres de chaque ligne.</p>
+        <div class="poem">
+          <p>Ce n'est pas sous le sapin qu'il faut chercher.</p>
+          <p>Hors de la salle, il n'a pourtant pas été emporté.</p>
+          <p>Au coin du feu, il attend patiemment.</p>
+          <p>Un objet rouge le dissimule aux regards.</p>
+          <p>Suspendu, il reçoit chaque année de petites surprises.</p>
+          <p>Si vous avez compris, vous savez où regarder.</p>
+          <p>Et maintenant, à vous de jouer.</p>
+          <p>Trouvez l'objet qui correspond à ces indices.</p>
+          <p>Tout près de la cheminée, il vous attend.</p>
+          <p>Enquête terminée… ou presque&nbsp;!</p>
+        </div>
+        <label class="field">
+          <span>Où est caché le cadeau&nbsp;?</span>
+          <input type="text" name="e5" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="La cachette…">
+        </label>
+        <div class="actions">
+          <button class="btn btn-ghost" data-go="e4">Retour</button>
+          <button class="btn" data-go="verdict">Rédiger le rapport final</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- RAPPORT FINAL -->
+    <section class="screen" data-screen="verdict" hidden>
+      <article class="paper">
+        <nav class="steps" aria-label="Progression"></nav>
+        <p class="script kicker">Enquête terminée… ou presque&nbsp;!</p>
+        <h2>Rapport final</h2>
+        <p>Dernière étape : remettez vos conclusions au Père Noël. Le coupable sera révélé à tout le monde en fin de soirée.</p>
+        <label class="field">
+          <span>Nom du coupable</span>
+          <select name="culprit" data-suspect-select><option value="">— Choisir un suspect —</option></select>
+        </label>
+        <label class="field">
+          <span>Son mobile</span>
+          <textarea name="motive" rows="4" placeholder="Pourquoi a-t-il volé le cadeau ?"></textarea>
+        </label>
+        <div class="actions">
+          <button class="btn btn-ghost" data-go="e5">Retour</button>
+          <button class="btn" id="submit">Envoyer le rapport au Père Noël</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- EN ATTENTE DE LA RÉVÉLATION -->
+    <section class="screen" data-screen="waiting" hidden>
+      <div class="red-card result-card">
+        <div class="frame">
+          <p class="script">Rapport reçu</p>
+          <h1>Le Père Noël délibère</h1>
+          <p class="result-text">Merci <span data-player-name></span>. Votre rapport est entre de bonnes mains. Le coupable sera révélé par l'organisateur plus tard dans la soirée&nbsp;: gardez cette page ouverte, elle s'affichera toute seule.</p>
+          <p class="wait-dots" aria-hidden="true"><span></span><span></span><span></span></p>
+        </div>
+      </div>
+      <article class="paper">
+        <h2>Votre rapport</h2>
+        <dl class="summary" id="summary"></dl>
+        <div class="actions">
+          <button class="btn btn-ghost" id="edit">Modifier mes réponses</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- RÉSULTATS -->
+    <section class="screen" data-screen="results" hidden>
+      <div class="red-card result-card">
+        <div class="frame">
+          <p class="script" id="result-kicker">Verdict</p>
+          <h1 id="result-title">Noël est sauvé</h1>
+          <p class="result-score" id="result-score"></p>
+          <p class="result-text" id="result-text"></p>
+        </div>
+      </div>
+      <article class="paper">
+        <h2>La correction</h2>
+        <ol class="corrections" id="corrections"></ol>
+        <div class="answer-key" id="answer-key"></div>
+      </article>
+    </section>
+  </main>
+
+  <div class="offline" id="offline" role="status" hidden>Connexion au Père Noël perdue… vos réponses restent sur ce téléphone et seront envoyées dès le retour du réseau.</div>
+
+  <script src="config.js"></script>
+  <script src="rpc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

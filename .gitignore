@@ -1,0 +1,5 @@
+# Contient les solutions : ne jamais publier
+supabase-setup.sql
+# Ancien serveur local
+data/
+__pycache__/

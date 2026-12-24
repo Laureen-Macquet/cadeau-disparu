@@ -106,18 +106,31 @@
 
   // ---------- Navigation ----------
   const GAME_SCREENS = new Set(["briefing", "suspects", ...STEPS]);
+  let reviewing = false;
   const show = (id) => {
     // Sans nom, impossible d'aller plus loin que l'écran du nom
     if (!state.playerId && id !== "cover" && id !== "name") id = "name";
-    if (revealed && GAME_SCREENS.has(id)) id = "results";
+    // Rapport envoyé ou coupable révélé : les épreuves ne s'ouvrent qu'en relecture
+    const locked = revealed || !!state.submittedAt;
+    if (!locked || !GAME_SCREENS.has(id)) reviewing = false;
+    if (locked && GAME_SCREENS.has(id) && !reviewing) id = revealed ? "results" : "waiting";
     $$(".screen").forEach((s) => (s.hidden = s.dataset.screen !== id));
-    $("#topbar").hidden = !state.startedAt || !GAME_SCREENS.has(id);
+    $("#topbar").hidden = reviewing || !state.startedAt || !GAME_SCREENS.has(id);
+    $("#review-bar").hidden = !reviewing;
+    $("#review-exit").textContent = revealed ? "Mes résultats" : "Mon rapport";
+    document.body.classList.toggle("reviewing", reviewing);
+    fields.forEach((f) => (f.disabled = reviewing));
+    $("#submit").hidden = reviewing;
+    $("[data-start-timer]").textContent = reviewing ? "Relire les épreuves"
+      : state.startedAt ? "Reprendre l'enquête" : "Lancer le chrono et commencer";
     const idx = STEPS.indexOf(id);
     $$(".steps button").forEach((b) => {
       const i = STEPS.indexOf(b.dataset.go);
       b.classList.toggle("current", i === idx);
       b.classList.toggle("done", i < idx);
     });
+    // En relecture, rien n'est enregistré ni envoyé
+    if (reviewing) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (id === "waiting") renderSummary();
     if (id === "name") setTimeout(() => $("#player-name").focus(), 50);
     const changed = state.screen !== id;
@@ -129,9 +142,17 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-go]");
     if (!b) return;
-    if (b.hasAttribute("data-start-timer") && !state.startedAt) { state.startedAt = Date.now(); saveLocal(); }
+    if (b.hasAttribute("data-start-timer") && !state.startedAt && !reviewing) { state.startedAt = Date.now(); saveLocal(); }
     show(b.dataset.go);
   });
+
+  // Relecture des énigmes après l'envoi du rapport ou la révélation
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("[data-review]")) return;
+    reviewing = true;
+    show("briefing");
+  });
+  $("#review-exit").addEventListener("click", () => { reviewing = false; show(revealed ? "results" : "waiting"); });
 
   // Touche Entrée / « Suivant » du clavier mobile : passe à l'étape suivante
   document.addEventListener("keydown", (e) => {

@@ -400,3 +400,24 @@ main { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16
 @keyframes popup-in { from { opacity: 0; transform: translateY(10px) scale(.97); } }
 @media (max-width: 360px) { .popup-actions { flex-direction: column-reverse; } }
 @media (prefers-reduced-motion: reduce) { .popup[open] .popup-box { animation: none; } }
+
+/* ---------- Mode relecture ---------- */
+.review-bar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+  background: var(--green); color: var(--paper);
+  border-bottom: 1px solid rgba(255, 255, 255, .25);
+  font-family: var(--script); font-size: 1.15rem;
+}
+.review-bar[hidden] { display: none; }
+.review-bar small { font-family: var(--body); font-size: .85rem; opacity: .85; }
+.review-exit {
+  font: inherit; font-family: var(--display); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--green); background: var(--paper); border: 0; padding: 10px 14px; cursor: pointer; white-space: nowrap;
+}
+.review-exit:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+body.reviewing input:disabled, body.reviewing select:disabled, body.reviewing textarea:disabled {
+  opacity: 1; color: var(--ink); -webkit-text-fill-color: var(--ink); background: var(--paper-2); cursor: default;
+}
+@media (max-width: 360px) { .review-bar small { display: none; } }

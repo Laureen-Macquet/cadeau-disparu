@@ -17,6 +17,11 @@
     <span class="timer" id="timer" title="Temps restant">75:00</span>
   </header>
 
+  <div class="review-bar" id="review-bar" hidden>
+    <span>Relecture <small>· réponses figées</small></span>
+    <button type="button" class="review-exit" id="review-exit">Mon rapport</button>
+  </div>
+
   <main id="app">
 
     <!-- COUVERTURE -->
@@ -271,6 +276,7 @@
         <h2>Votre rapport</h2>
         <dl class="summary" id="summary"></dl>
         <div class="actions">
+          <button class="btn btn-ghost" data-review>Relire les énigmes</button>
           <button class="btn btn-ghost" id="edit">Modifier mes réponses</button>
         </div>
       </article>
@@ -290,6 +296,9 @@
         <h2>La correction</h2>
         <ol class="corrections" id="corrections"></ol>
         <div class="answer-key" id="answer-key"></div>
+        <div class="actions">
+          <button class="btn btn-ghost" data-review>Relire les énigmes</button>
+        </div>
       </article>
     </section>
   </main>

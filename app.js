@@ -181,8 +181,16 @@
 
   // ---------- Envoi du rapport ----------
   $("#submit").addEventListener("click", async () => {
-    if (!state.answers.culprit) { alert("Désignez un coupable avant d'envoyer le rapport !"); return; }
-    if (!confirm("Envoyer votre rapport au Père Noël ?")) return;
+    if (!state.answers.culprit) {
+      await popup({ title: "Il manque le coupable !", text: "Désignez un suspect avant d'envoyer votre rapport.", ok: "Compris" });
+      return;
+    }
+    const go = await popup({
+      title: "Envoyer votre rapport au Père Noël ?",
+      text: "Vous pourrez encore le modifier tant que le coupable n'est pas révélé.",
+      ok: "Envoyer", cancel: "Pas encore",
+    });
+    if (!go) return;
     const btn = $("#submit");
     btn.disabled = true;
     try {
@@ -192,7 +200,7 @@
       saveLocal();
       show("waiting");
     } catch {
-      alert("Le rapport n'a pas pu être envoyé : vérifiez votre connexion internet et réessayez.");
+      await popup({ title: "Rapport non envoyé", text: "Vérifiez votre connexion internet et réessayez.", ok: "D'accord" });
     } finally {
       btn.disabled = false;
     }

@@ -130,23 +130,28 @@
   $("#players").addEventListener("click", async (e) => {
     const b = e.target.closest("[data-delete]");
     if (!b) return;
-    if (!confirm(`Supprimer ${b.dataset.name} et ses réponses ?`)) return;
-    await orga("orga_delete_player", { p_id: b.dataset.delete }).catch(() => alert("Suppression impossible."));
+    if (!(await popup({ title: `Supprimer ${b.dataset.name} ?`, text: "Ses réponses seront effacées.", ok: "Supprimer", cancel: "Annuler" }))) return;
+    await orga("orga_delete_player", { p_id: b.dataset.delete })
+      .catch(() => popup({ title: "Suppression impossible", text: "Vérifiez votre connexion internet." }));
     refresh();
   });
 
   $("#reveal-btn").addEventListener("click", async () => {
     const next = !data.revealed;
-    const msg = next ? "Révéler le coupable sur tous les téléphones ? Les réponses seront verrouillées." : "Cacher la solution et rouvrir les réponses ?";
-    if (!confirm(msg)) return;
-    try { await orga("orga_reveal", { p_revealed: next }); } catch { alert("Action impossible : vérifiez votre connexion internet."); }
+    const ask = next
+      ? { title: "Révéler le coupable ?", text: "La solution s'affichera sur tous les téléphones et les réponses seront verrouillées.", ok: "Révéler", cancel: "Annuler" }
+      : { title: "Cacher la solution ?", text: "Les joueurs pourront de nouveau modifier leurs réponses.", ok: "Cacher", cancel: "Annuler" };
+    if (!(await popup(ask))) return;
+    try { await orga("orga_reveal", { p_revealed: next }); }
+    catch { await popup({ title: "Action impossible", text: "Vérifiez votre connexion internet." }); }
     await refresh();
     if (next) window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   $("#reset").addEventListener("click", async () => {
-    if (!confirm("Commencer une nouvelle partie ? Tous les joueurs devront ressaisir leur nom (l'ancienne partie est archivée).")) return;
-    try { await orga("orga_reset"); } catch { alert("Action impossible."); }
+    if (!(await popup({ title: "Commencer une nouvelle partie ?", text: "Tous les joueurs devront ressaisir leur nom. L'ancienne partie est archivée.", ok: "Nouvelle partie", cancel: "Annuler" }))) return;
+    try { await orga("orga_reset"); }
+    catch { await popup({ title: "Action impossible", text: "Vérifiez votre connexion internet." }); }
     openIds.clear();
     refresh();
   });
